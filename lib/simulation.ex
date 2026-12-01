@@ -1,6 +1,6 @@
 defmodule ToyRobot.Simulation do
-  alias(ToyRobot.{Robot, Simualtion, Table})
   defstruct [:table, :robot]
+  alias(ToyRobot.{Robot, Simulation, Table})
 
   @doc """
     Simulates placing a robot on a table
@@ -67,9 +67,28 @@ defmodule ToyRobot.Simulation do
     ...> }
     iex> simulation |> Simulation.move
     {:error, :at_the_boundary}
-  
+
   """
-  def move(%{robot: robot, table: table} = simulation) do
-    {:ok, %{simulation | robot: robot |> Robot.move()}}
+  def move(%Simulation{robot: robot, table: table} = simulation) do
+    with moved_robot <- robot |> Robot.move(),
+         true <- table |> Table.valid_position?(moved_robot) do
+      {
+        :ok,
+        %{simulation | robot: moved_robot}
+      }
+    else
+      false -> {:error, :at_the_boundary}
+    end
+  end
+
+  @doc """
+    Turns the robot left
+
+    ## Examples
+      iex> alias ToyRobot.{Robot, Table, Simulation}
+      [ToyRobot.Robot, ToyRobot.Table, ToyRobot.Simulation]
+  """
+  def turn_left(%Simulation{} = simulation) do
+    simulation
   end
 end
