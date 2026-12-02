@@ -87,8 +87,62 @@ defmodule ToyRobot.Simulation do
     ## Examples
       iex> alias ToyRobot.{Robot, Table, Simulation}
       [ToyRobot.Robot, ToyRobot.Table, ToyRobot.Simulation]
+      iex> table = %Table{north_boundary: 4, east_boundary: 4}
+      %Table{north_boundary: 4, east_boundary: 4}
+      iex> simulation = %Simulation{
+      ...> table: table,
+      ...> robot: %Robot{north: 0, east: 0, facing: :north}
+      ...> }
+      iex> simulation |> Simulation.turn_left
+      {:ok, %Simulation{
+        table: table,
+        robot: %Robot{north: 0, east: 0, facing: :west}  
+      }
+      }
   """
-  def turn_left(%Simulation{} = simulation) do
-    simulation
+  def turn_left(%Simulation{robot: robot} = simulation) do
+    {:ok, %{simulation | robot: robot |> Robot.turn_left()}}
+  end
+
+  @doc """
+    Turns the robot right
+
+    ## Examples
+      iex> alias ToyRobot.{Robot, Table, Simulation}
+      [ToyRobot.Robot, ToyRobot.Table, ToyRobot.Simulation]
+      iex> table = %Table{north_boundary: 4, east_boundary: 4}
+      %Table{north_boundary: 4, east_boundary: 4}
+      iex> simulation = %Simulation{
+      ...> table: table,
+      ...> robot: %Robot{north: 0, east: 0, facing: :north}
+      ...> }
+      iex> simulation |> Simulation.turn_right
+      {:ok, %Simulation{
+        table: table,
+        robot: %Robot{north: 0, east: 0, facing: :east}  
+      }
+      }
+  """
+  def turn_right(%Simulation{robot: robot} = simulation) do
+    {:ok, %{simulation | robot: robot |> Robot.turn_right()}}
+  end
+
+  @doc """
+    Reports the robot's position
+
+    ## Examples
+      iex> alias ToyRobot.{Robot, Table, Simulation}
+      [ToyRobot.Robot, ToyRobot.Table, ToyRobot.Simulation]
+      iex> table = %Table{north_boundary: 4, east_boundary: 4}
+      %Table{north_boundary: 4, east_boundary: 4}
+      iex> simulation = %Simulation{
+      ...> table: table,
+      ...> robot: %Robot{north: 0, east: 0, facing: :north}
+      ...> }
+      iex> simulation |> Simulation.report
+      %Robot{north: 0, east: 0, facing: :north}  
+  """
+  def report(%Simulation{robot: robot} = simulation) do
+    robot
   end
 end
